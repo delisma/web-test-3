@@ -1,0 +1,95 @@
+@import "./tokens.css";
+@import "./primitives.css";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+    line-height: var(--ratio);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.1;
+    text-wrap: balance;
+    margin-block: var(--space-l) var(--space-s);
+  }
+
+  h1 {
+    font-size: var(--step-5);
+  }
+  h2 {
+    font-size: var(--step-4);
+  }
+  h3 {
+    font-size: var(--step-3);
+  }
+
+  p {
+    max-inline-size: var(--measure);
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-inline-size: 100%;
+  }
+}
+
+@layer utilities {
+  /* Modern Glassmorphism using Backdrop Filter */
+  .u-glass {
+    background: color-mix(in oklch, var(--color-bg), transparent 30%);
+    backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid color-mix(in oklch, var(--color-border), transparent 50%);
+  }
+
+  /* Clip-path Animation Example */
+  .u-reveal {
+    clip-path: circle(0% at 50% 50%);
+    transition: clip-path var(--transition-slow);
+
+    &:hover,
+    &.active {
+      clip-path: circle(100% at 50% 50%);
+    }
+  }
+
+  /* Scroll Timeline Animation (e.g., Progress Bar) */
+  .u-scroll-progress {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 4px;
+    background: var(--color-primary);
+    transform-origin: 0 50%;
+    animation: grow-progress linear both;
+    animation-timeline: scroll(root);
+    z-index: 1000;
+  }
+
+  @keyframes grow-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}

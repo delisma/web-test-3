@@ -1,0 +1,127 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Command Center - Pro Monitoring">
+  <main
+    class="layout-sidebar"
+    style="--side-width: 20rem; --space: 0; min-height: 100vh;"
+  >
+    <aside
+      class="layout-box"
+      style="background: var(--surface-3); border: none; border-radius: 0; padding: var(--space-l);"
+    >
+      <div class="layout-stack" style="--space: var(--space-xl);">
+        <h2 style="margin: 0;">BRAND+</h2>
+        <nav class="layout-stack" style="--space: var(--space-m);">
+          <a href="#" class="layout-cluster" style="--space: var(--space-xs);"
+            ><span>🏠</span> Overiew</a
+          >
+          <a href="#" class="layout-cluster" style="--space: var(--space-xs);"
+            ><span>🔍</span> Discovery</a
+          >
+          <a href="#" class="layout-cluster" style="--space: var(--space-xs);"
+            ><span>🛡️</span> Monitoring</a
+          >
+          <a href="#" class="layout-cluster" style="--space: var(--space-xs);"
+            ><span>📂</span> Workspaces</a
+          >
+        </nav>
+        <div
+          class="layout-box"
+          style="background: var(--brand-1); color: white; --radius: var(--radius-md);"
+        >
+          <p style="font-size: var(--step--1);">PRO PLAN ACTIVE</p>
+        </div>
+        <div class="layout-cluster" style="--justify: center; opacity: 0.5;">
+          <a href="/1">1</a>
+          <a href="/2">2</a>
+          <a href="/3">3</a>
+          <a href="/4" style="text-decoration: underline;">4</a>
+          <a href="/5">5</a>
+        </div>
+      </div>
+    </aside>
+
+    <section
+      class="layout-stack"
+      style="padding: var(--space-xl); background: var(--surface-1);"
+    >
+      <header class="layout-cluster" style="--justify: space-between;">
+        <h1>Command Center</h1>
+        <button class="layout-box" data-invert>New Discovery</button>
+      </header>
+
+      <div class="layout-grid" style="--min-width: 15rem;">
+        <div class="layout-box" style="--radius: var(--radius-lg);">
+          <h3>Active Monitors</h3>
+          <div
+            style="font-size: var(--step-3); font-weight: var(--weight-black);"
+          >
+            24
+          </div>
+          <p style="font-size: var(--step--1); color: var(--text-2);">
+            Across 12 platforms
+          </p>
+        </div>
+        <div class="layout-box" style="--radius: var(--radius-lg);">
+          <h3>Safety Score</h3>
+          <div
+            style="font-size: var(--step-3); font-weight: var(--weight-black); color: green;"
+          >
+            98%
+          </div>
+          <p style="font-size: var(--step--1); color: var(--text-2);">
+            Low trademark risk
+          </p>
+        </div>
+        <div class="layout-box" style="--radius: var(--radius-lg);">
+          <h3>AI Credits</h3>
+          <div
+            style="font-size: var(--step-3); font-weight: var(--weight-black);"
+          >
+            ∞
+          </div>
+          <p style="font-size: var(--step--1); color: var(--text-2);">
+            Flat monthly fee
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="layout-box u-glass"
+        style="--radius: var(--radius-xl); padding: var(--space-l);"
+      >
+        <h3>Real-time Pulse</h3>
+        <div class="layout-stack" style="--space: var(--space-xs);">
+          {
+            [1, 2, 3].map((i) => (
+              <div
+                class="layout-cluster"
+                style="--justify: space-between; border-bottom: 1px solid var(--color-border); padding-block: var(--space-s);"
+              >
+                <div class="layout-stack" style="--space: 0;">
+                  <span style="font-weight: bold;">Skyline Robotics</span>
+                  <span style="font-size: var(--step--2); color: var(--text-2);">
+                    Verification complete
+                  </span>
+                </div>
+                <span style="color: blue;">View Report</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  h1 {
+    margin: 0;
+  }
+</style>

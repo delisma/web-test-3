@@ -1,0 +1,149 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="The Pulse - Brand Discovery">
+  <main class="layout-cover">
+    <header
+      class="layout-cluster"
+      style="--justify: space-between; padding: var(--space-m);"
+    >
+      <div class="logo layout-icon" data-space="1ch">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M13 2L3 14H12L11 22L21 10H12L13 2Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+        <span
+          style="font-weight: var(--weight-black); font-size: var(--step-1);"
+          >BrandPulse</span
+        >
+      </div>
+      <nav class="layout-cluster">
+        <a href="/1" style="text-decoration: underline;">The Pulse</a>
+        <a href="/2">Architect</a>
+        <a href="/3">Muse</a>
+        <a href="/4">Command</a>
+        <a href="/5">Horizon</a>
+      </nav>
+    </header>
+
+    <div
+      class="layout-cover__centered layout-center"
+      data-text-center
+      style="--measure: 80ch;"
+    >
+      <div class="layout-stack" style="--space: var(--space-xl);">
+        <h1
+          class="u-reveal active"
+          style="font-weight: var(--weight-black); text-transform: uppercase; letter-spacing: -0.05em;"
+        >
+          Your Brand <span style="color: var(--color-primary);">Pulsing</span> with
+          AI Energy.
+        </h1>
+        <p style="margin-inline: auto;">
+          Generate, verify, and monitor your brand identity across all platforms
+          instantly. Driven by Gemini, Claude, GPT, and Kimi.
+        </p>
+
+        <div
+          class="layout-box u-glass"
+          style="--radius: var(--radius-xl); padding: var(--space-m);"
+        >
+          <form
+            class="layout-sidebar"
+            style="--side-width: 15rem; --gap: var(--space-s);"
+          >
+            <div class="layout-stack" style="--space: var(--space-xs);">
+              <label
+                style="font-size: var(--step--1); font-weight: var(--weight-bold);"
+                >Choose your Muse</label
+              >
+              <select
+                class="layout-box"
+                style="width: 100%; border-color: var(--color-primary);"
+              >
+                <option>Gemini 3 Flash</option>
+                <option>Claude Opus 4.5</option>
+                <option>GPT-OSS</option>
+                <option>Kimi 2.5</option>
+              </select>
+            </div>
+            <div class="layout-stack" style="--space: var(--space-xs);">
+              <label
+                style="font-size: var(--step--1); font-weight: var(--weight-bold);"
+                >Brand Concept</label
+              >
+              <div class="layout-cluster" style="--gap: 0;">
+                <input
+                  type="text"
+                  placeholder="Describe your brand..."
+                  class="layout-box"
+                  style="flex-grow: 1; border-radius: var(--radius-md) 0 0 var(--radius-md);"
+                />
+                <button
+                  class="layout-box"
+                  style="background: var(--color-primary); color: white; border-radius: 0 var(--radius-md) var(--radius-md) 0;"
+                  >Search</button
+                >
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer
+      class="layout-reel"
+      style="--space: var(--space-m); background: var(--surface-2); padding-block: var(--space-xl);"
+    >
+      {
+        [
+          "Aura",
+          "Nova",
+          "Flux",
+          "Verve",
+          "Zenith",
+          "Echo",
+          "Sync",
+          "Pulse",
+          "Edge",
+          "Flow",
+        ].map((name) => (
+          <div
+            class="layout-box u-glass"
+            style="--radius: var(--radius-lg); min-inline-size: 15rem; text-align: center;"
+          >
+            <h3 style="margin: 0;">{name}</h3>
+            <div
+              class="layout-cluster"
+              style="--justify: center; --space: var(--space-3xs); margin-top: var(--space-s);"
+            >
+              <span style="font-size: var(--step--2); color: green;">
+                .com available
+              </span>
+              <span style="font-size: var(--step--2); color: blue;">
+                @instagram
+              </span>
+            </div>
+          </div>
+        ))
+      }
+    </footer>
+  </main>
+</Layout>
+
+<style>
+  h1 {
+    transition: transform 0.3s ease;
+  }
+  h1:hover {
+    transform: scale(1.02);
+  }
+  .u-glass {
+    box-shadow: var(--shadow-lg);
+  }
+</style>

@@ -1,0 +1,245 @@
+@layer primitives {
+  /* 1. STACK - Vertical flow with recursive spacing */
+  .layout-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    & > * + * {
+      margin-block-start: var(--space, var(--space-s));
+    }
+
+    &[data-split-after] {
+      & > :nth-child(n + 3) {
+        margin-block-start: auto;
+      }
+    }
+  }
+
+  /* 2. BOX - A simple container with padding and border */
+  .layout-box {
+    padding: var(--space, var(--space-s));
+    border: var(--border-thin) solid var(--color-border);
+    background-color: transparent;
+    border-radius: var(--radius);
+
+    &[data-invert] {
+      background-color: var(--color-text);
+      color: var(--color-bg);
+      border-color: var(--color-text);
+    }
+  }
+
+  /* 3. CENTER - Horizontal centering with max-width */
+  .layout-center {
+    box-sizing: content-box;
+    margin-inline: auto;
+    max-inline-size: var(--measure);
+    padding-inline: var(--space-s);
+
+    &[data-intrinsic] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    &[data-text-center] {
+      text-align: center;
+    }
+  }
+
+  /* 4. CLUSTER - Flex wrap with gap (Automatic distribution) */
+  .layout-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space, var(--space-s));
+    justify-content: var(--justify, flex-start);
+    align-items: var(--align, center);
+  }
+
+  /* 5. SIDEBAR - One fixed/min-width, one fluid, wraps when needed */
+  .layout-sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space, var(--space-s));
+
+    & > :first-child {
+      flex-basis: var(--side-width, 20rem);
+      flex-grow: 1;
+    }
+
+    & > :last-child {
+      flex-basis: 0;
+      flex-grow: 999;
+      min-inline-size: var(--content-min, 50%);
+    }
+
+    &[data-side="right"] {
+      flex-direction: row-reverse;
+    }
+  }
+
+  /* 6. SWITCHER - Changes from side-by-side to stacked based on container width */
+  .layout-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space, var(--space-s));
+    container-type: inline-size;
+
+    & > * {
+      flex-grow: 1;
+      /* Logic: if container is smaller than threshold, flex-basis becomes 100% */
+      flex-basis: calc((var(--threshold, 40rem) - 100%) * 999);
+    }
+
+    & > :nth-child(n + var(--max-items, 5)) {
+      flex-basis: 100%;
+    }
+  }
+
+  /* 7. COVER - Hero-style vertical centering */
+  .layout-cover {
+    display: flex;
+    flex-direction: column;
+    min-block-size: var(--min-height, 100vh);
+    padding: var(--space, var(--space-s));
+
+    & > * {
+      margin-block: var(--space-s);
+    }
+
+    & > :first-child:not(.layout-cover__centered) {
+      margin-block-start: 0;
+    }
+
+    & > :last-child:not(.layout-cover__centered) {
+      margin-block-end: 0;
+    }
+
+    & > .layout-cover__centered {
+      margin-block: auto;
+    }
+  }
+
+  /* 8. GRID - CSS Grid with auto-fit and minmax */
+  .layout-grid {
+    display: grid;
+    gap: var(--space, var(--space-s));
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(var(--min-width, 15rem), 100%), 1fr)
+    );
+
+    &[data-rows] {
+      grid-template-rows: repeat(
+        auto-fill,
+        minmax(var(--min-height, 5rem), 1fr)
+      );
+    }
+  }
+
+  /* 9. FRAME - Fixed aspect ratio using aspect-ratio property */
+  .layout-frame {
+    aspect-ratio: var(--ratio, 16 / 9);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    & > img,
+    & > video {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+
+  /* 10. REEL - Horizontal scrolling with snapping */
+  .layout-reel {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE 10+ */
+    gap: var(--space, var(--space-s));
+    scroll-snap-type: x mandatory;
+
+    &::-webkit-scrollbar {
+      display: none; /* Safari and Chrome */
+    }
+
+    & > * {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+    }
+
+    &[data-overflow-indicators]:has(> :last-child:not(:in-view)) {
+      /* Example of :has() combined with prospective container/scroll logic */
+      /* Note: :in-view is a future spec, but we can simulate with state or intersection observers */
+    }
+  }
+
+  /* 11. IMPOSTER - Overlay centering */
+  .layout-imposter {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+    inline-size: fit-content;
+    block-size: fit-content;
+
+    &[data-fixed] {
+      position: fixed;
+    }
+
+    &[data-contain] {
+      margin: var(--space-s);
+      max-inline-size: calc(100% - (var(--space-s) * 2));
+      max-block-size: calc(100% - (var(--space-s) * 2));
+      overflow: auto;
+    }
+  }
+
+  /* 12. ICON - Inline scaling and alignment for icons */
+  .layout-icon {
+    display: inline-flex;
+    align-self: baseline;
+
+    & > svg {
+      inline-size: 1em;
+      block-size: 1em;
+      fill: currentColor;
+    }
+
+    &[data-space] {
+      gap: var(--space, 0.5ch);
+    }
+  }
+
+  /* 13. CONTAINER - Named container for complex queries */
+  .layout-container {
+    container-type: inline-size;
+    container-name: main-layout;
+    width: 100%;
+
+    /* Child element using container query */
+    & .responsive-element {
+      @container main-layout (width > 600px) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  }
+}
+
+/* Accessibility: Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

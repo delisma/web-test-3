@@ -1,0 +1,115 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Design Gallery">
+  <main
+    class="layout-cover"
+    style="--min-height: 100vh; background: var(--gradient-mesh);"
+  >
+    <header
+      class="layout-center"
+      style="--measure: 1200px; padding: var(--space-xl);"
+    >
+      <h1 style="font-weight: var(--weight-black); text-align: center;">
+        BrandPulse <span style="font-weight: var(--weight-light);">Designs</span
+        >
+      </h1>
+    </header>
+
+    <div
+      class="layout-cover__centered layout-center"
+      style="--measure: 1000px;"
+    >
+      <div
+        class="layout-grid"
+        style="--min-width: 18rem; --space: var(--space-xl);"
+      >
+        <a href="/1" class="layout-box u-glass design-card">
+          <div class="layout-stack">
+            <span class="num">01</span>
+            <h2>The Pulse</h2>
+            <p>
+              Dynamic, high-energy discovery with AI pulsing through every
+              interaction.
+            </p>
+          </div>
+        </a>
+        <a href="/2" class="layout-box u-glass design-card">
+          <div class="layout-stack">
+            <span class="num">02</span>
+            <h2>The Architect</h2>
+            <p>
+              Structural precision for the technical side of brand building and
+              verification.
+            </p>
+          </div>
+        </a>
+        <a href="/3" class="layout-box u-glass design-card">
+          <div class="layout-stack">
+            <span class="num">03</span>
+            <h2>The Muse</h2>
+            <p>
+              Artistic brainstorming unleashed through the power of elite AI
+              models.
+            </p>
+          </div>
+        </a>
+        <a href="/4" class="layout-box u-glass design-card">
+          <div class="layout-stack">
+            <span class="num">04</span>
+            <h2>The Command Center</h2>
+            <p>
+              Professional dashboard style for a complete brand overview and
+              monitoring.
+            </p>
+          </div>
+        </a>
+        <a href="/5" class="layout-box u-glass design-card">
+          <div class="layout-stack">
+            <span class="num">05</span>
+            <h2>The Horizon</h2>
+            <p>
+              Elegant, minimalist vision for the future of your brand identity.
+            </p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <footer
+      class="layout-center"
+      data-text-center
+      style="padding: var(--space-xl); opacity: 0.7;"
+    >
+      <p>Built with Astro & Intrinsic Layout Primitives</p>
+    </footer>
+  </main>
+</Layout>
+
+<style>
+  .design-card {
+    text-decoration: none;
+    color: inherit;
+    transition:
+      transform 0.3s var(--ease-bounce),
+      box-shadow 0.3s ease;
+    display: block;
+    height: 100%;
+  }
+  .design-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px oklch(0% 0 0 / 0.1);
+    border-color: var(--color-primary);
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-size: var(--step-2);
+    font-weight: var(--weight-black);
+    opacity: 0.2;
+    display: block;
+  }
+  h2 {
+    margin-block: var(--space-xs);
+  }
+</style>

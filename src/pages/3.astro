@@ -1,0 +1,109 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="The Muse - Creative Brainstorming">
+  <main
+    class="layout-center"
+    style="--measure: 100ch; padding-block: var(--space-2xl);"
+  >
+    <div class="layout-stack" style="--space: var(--space-2xl);">
+      <header class="layout-cluster" style="--justify: center;">
+        <div class="layout-icon" style="font-size: var(--step-5);">✨</div>
+        <h1 style="font-size: var(--step-5); margin: 0;">The Muse</h1>
+      </header>
+
+      <section class="layout-center" data-text-center style="--measure: 60ch;">
+        <p class="u-reveal active" style="font-size: var(--step-1);">
+          Where creative sparks meet technical precision. Unleash the power of 4
+          elite models to find your brand's true voice.
+        </p>
+      </section>
+
+      <div
+        class="layout-cluster"
+        style="--justify: center; --space: var(--space-xl);"
+      >
+        <div
+          class="layout-stack layout-center"
+          data-intrinsic
+          style="--measure: 20rem;"
+        >
+          <div
+            class="layout-frame"
+            style="--ratio: 1/1; border-radius: 50%; width: 15rem; background: var(--gradient-mesh);"
+          >
+            <img
+              src="/images/gemini-color.svg"
+              alt="Gemini"
+              style="width: 50%;"
+            />
+          </div>
+          <h3>Gemini 3</h3>
+          <p style="font-size: var(--step--1);">
+            Rapid ideation and high-volume discovery.
+          </p>
+        </div>
+        <div
+          class="layout-stack layout-center"
+          data-intrinsic
+          style="--measure: 20rem;"
+        >
+          <div
+            class="layout-frame"
+            style="--ratio: 1/1; border-radius: 50%; width: 15rem; background: var(--gradient-mesh);"
+          >
+            <img
+              src="/images/claude-color.svg"
+              alt="Claude"
+              style="width: 50%;"
+            />
+          </div>
+          <h3>Claude Opus</h3>
+          <p style="font-size: var(--step--1);">
+            Sophisticated branding and semantic depth.
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="layout-box u-glass"
+        style="--radius: var(--radius-xl); padding: var(--space-xl);"
+      >
+        <div class="layout-stack" style="--space: var(--space-l);">
+          <h2 style="text-align: center;">Start your journey</h2>
+          <div class="layout-switcher" style="--threshold: 30rem;">
+            <input
+              type="text"
+              placeholder="A single word or a whole vision..."
+              class="layout-box"
+              style="font-size: var(--step-1);"
+            />
+            <button
+              class="layout-box"
+              data-invert
+              style="font-size: var(--step-1); background: var(--gradient-brand);"
+              >Awaken the Muse</button
+            >
+          </div>
+        </div>
+      </div>
+
+      <nav class="layout-cluster" style="--justify: center; opacity: 0.5;">
+        <a href="/1">1</a>
+        <a href="/2">2</a>
+        <a href="/3" style="text-decoration: underline;">3</a>
+        <a href="/4">4</a>
+        <a href="/5">5</a>
+      </nav>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  main {
+    background:
+      radial-gradient(circle at top right, var(--brand-5), transparent),
+      radial-gradient(circle at bottom left, var(--brand-4), transparent);
+  }
+</style>

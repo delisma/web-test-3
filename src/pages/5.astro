@@ -1,0 +1,98 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="The Horizon - Future Branding">
+  <main
+    class="layout-cover"
+    style="--min-height: 100vh; background: var(--gradient-surface);"
+  >
+    <header
+      class="layout-center"
+      style="--measure: 1200px; padding: var(--space-l);"
+    >
+      <div class="layout-cluster" style="--justify: space-between;">
+        <span
+          style="font-weight: var(--weight-light); letter-spacing: 0.2em; font-size: var(--step-1);"
+          >BRANDPLUS</span
+        >
+        <div class="layout-cluster" style="--space: var(--space-m);">
+          <a href="/1">1</a>
+          <a href="/2">2</a>
+          <a href="/3">3</a>
+          <a href="/4">4</a>
+          <a href="/5" style="font-weight: bold;">5</a>
+        </div>
+      </div>
+    </header>
+
+    <div
+      class="layout-cover__centered layout-center"
+      data-text-center
+      style="--measure: 70ch;"
+    >
+      <div class="layout-stack" style="--space: var(--space-2xl);">
+        <div
+          class="layout-icon anim-float"
+          style="font-size: var(--step-5); color: var(--brand-3);"
+        >
+          🌅
+        </div>
+        <h1
+          style="font-weight: var(--weight-light); font-size: var(--step-5); letter-spacing: -0.02em;"
+        >
+          The infinite horizon of your <span
+            style="font-weight: var(--weight-black);">Identity</span
+          >.
+        </h1>
+        <p
+          style="margin-inline: auto; font-size: var(--step-1); font-weight: var(--weight-light);"
+        >
+          AI-driven brand discovery that sees beyond the now. Secure your future
+          today.
+        </p>
+        <div class="layout-center" style="--measure: 30rem;">
+          <button
+            class="layout-box u-glass"
+            style="width: 100%; --radius: var(--radius-pill); font-size: var(--step-1); background: var(--brand-1); color: white; border: none; cursor: pointer;"
+          >
+            Discover your Horizon
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer
+      class="layout-center"
+      style="--measure: 1200px; padding: var(--space-xl); margin-top: auto;"
+    >
+      <div
+        class="layout-grid"
+        style="--min-width: 10rem; opacity: 0.6; font-size: var(--step--1);"
+      >
+        <div>Gemini 3 Flash</div>
+        <div>Claude Opus 4.5</div>
+        <div>GPT-OSS</div>
+        <div>Kimi 2.5</div>
+      </div>
+    </footer>
+  </main>
+</Layout>
+
+<style>
+  .anim-float {
+    animation: float 6s infinite ease-in-out;
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  h1 {
+    margin: 0;
+  }
+</style>
